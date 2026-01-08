@@ -1,0 +1,277 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 10% 4%;
+    --foreground: 0 0% 98%;
+
+    --card: 240 10% 8%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 240 10% 10%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 40 45% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 240 10% 12%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 240 8% 18%;
+    --muted-foreground: 240 5% 55%;
+
+    --accent: 40 45% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 8% 18%;
+    --input: 240 8% 14%;
+    --ring: 40 45% 45%;
+
+    --radius: 1.25rem;
+
+    /* Custom Ayass Hotel colors */
+    --ayass-navy: 234 48% 20%;
+    --ayass-navy-deep: 240 10% 4%;
+    --ayass-gold: 40 45% 48%;
+    --ayass-gold-light: 40 55% 60%;
+    --ayass-cream: 40 30% 92%;
+
+    /* Glow colors */
+    --glow-purple: 260 80% 60%;
+    --glow-blue: 220 90% 55%;
+    --glow-gold: 40 80% 50%;
+
+    /* Sidebar */
+    --sidebar-background: 240 10% 6%;
+    --sidebar-foreground: 0 0% 90%;
+    --sidebar-primary: 40 45% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 10% 14%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 240 8% 16%;
+    --sidebar-ring: 40 45% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'DM Sans', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', system-ui, sans-serif;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  /* Glass cards - ultra transparent */
+  .glass-card {
+    @apply backdrop-blur-2xl rounded-2xl;
+    background: linear-gradient(
+      135deg,
+      hsl(240 10% 15% / 0.5),
+      hsl(240 10% 10% / 0.3)
+    );
+    border: 1px solid hsl(0 0% 100% / 0.08);
+    box-shadow: 
+      0 4px 24px hsl(0 0% 0% / 0.3),
+      inset 0 1px 0 hsl(0 0% 100% / 0.06);
+  }
+
+  /* Header glass */
+  .glass-header {
+    @apply backdrop-blur-2xl rounded-2xl;
+    background: linear-gradient(
+      135deg,
+      hsl(240 10% 12% / 0.6),
+      hsl(240 10% 8% / 0.4)
+    );
+    border: 1px solid hsl(0 0% 100% / 0.06);
+    box-shadow: 0 4px 24px hsl(0 0% 0% / 0.2);
+  }
+
+  /* Input glass */
+  .glass-input {
+    @apply backdrop-blur-2xl rounded-2xl;
+    background: linear-gradient(
+      135deg,
+      hsl(240 10% 14% / 0.6),
+      hsl(240 10% 10% / 0.4)
+    );
+    border: 1px solid hsl(0 0% 100% / 0.08);
+    box-shadow: 0 4px 24px hsl(0 0% 0% / 0.25);
+    transition: all 0.3s ease;
+  }
+
+  .glass-input:focus-within {
+    border-color: hsl(40 45% 48% / 0.5);
+    box-shadow: 
+      0 4px 24px hsl(0 0% 0% / 0.3),
+      0 0 20px hsl(40 45% 48% / 0.15);
+  }
+
+  /* Suggestion cards - very subtle */
+  .glass-suggestion {
+    @apply backdrop-blur-xl rounded-xl;
+    background: hsl(240 10% 14% / 0.4);
+    border: 1px solid hsl(0 0% 100% / 0.06);
+    transition: all 0.3s ease;
+  }
+
+  .glass-suggestion:hover {
+    background: hsl(240 10% 18% / 0.5);
+    border-color: hsl(0 0% 100% / 0.1);
+    transform: translateY(-2px);
+  }
+
+  /* Gold accent effects */
+  .gold-glow {
+    box-shadow: 
+      0 0 20px hsl(40 45% 48% / 0.4),
+      0 4px 12px hsl(40 45% 40% / 0.3);
+  }
+
+  .gold-text {
+    background: linear-gradient(135deg, hsl(40 60% 62%), hsl(40 50% 48%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Chat bubble styles */
+  .chat-bubble-user {
+    @apply rounded-2xl rounded-br-sm px-4 py-3;
+    background: linear-gradient(135deg, hsl(40 45% 45%), hsl(40 40% 38%));
+    box-shadow: 0 4px 16px hsl(40 40% 30% / 0.3);
+  }
+
+  .chat-bubble-ai {
+    @apply rounded-2xl rounded-bl-sm px-4 py-3;
+    background: hsl(240 10% 14% / 0.6);
+    border: 1px solid hsl(0 0% 100% / 0.06);
+  }
+
+  /* Ambient glow orbs */
+  .ambient-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    pointer-events: none;
+  }
+
+  .orb-purple {
+    background: hsl(260 80% 55%);
+    opacity: 0.4;
+  }
+
+  .orb-blue {
+    background: hsl(220 90% 55%);
+    opacity: 0.35;
+  }
+
+  .orb-gold {
+    background: hsl(40 80% 50%);
+    opacity: 0.25;
+  }
+
+  /* Typing indicator */
+  @keyframes typing-dot {
+    0%, 60%, 100% {
+      transform: translateY(0);
+      opacity: 0.3;
+    }
+    30% {
+      transform: translateY(-4px);
+      opacity: 1;
+    }
+  }
+
+  .typing-dot {
+    animation: typing-dot 1.4s ease-in-out infinite;
+  }
+
+  .typing-dot:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+
+  .typing-dot:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+
+  /* Recording animation */
+  @keyframes recording {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.7;
+      transform: scale(1.1);
+    }
+  }
+
+  .animate-recording {
+    animation: recording 1.2s ease-in-out infinite;
+  }
+
+  /* Scrollbar styling */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: hsl(240 8% 25%);
+    border-radius: 10px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: hsl(40 45% 48%);
+  }
+
+  /* Stat card hover */
+  .stat-card {
+    @apply glass-card p-5;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-4px);
+  }
+
+  /* Floating animation */
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    33% { transform: translateY(-8px) rotate(1deg); }
+    66% { transform: translateY(4px) rotate(-1deg); }
+  }
+
+  .animate-float {
+    animation: float 8s ease-in-out infinite;
+  }
+
+  .animate-float-delayed {
+    animation: float 10s ease-in-out infinite;
+    animation-delay: -3s;
+  }
+
+  .animate-float-slow {
+    animation: float 12s ease-in-out infinite;
+    animation-delay: -6s;
+  }
+}
